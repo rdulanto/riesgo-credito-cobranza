@@ -1,0 +1,283 @@
+{
+ "filas": 30000,
+ "duplicados_id": 0,
+ "tasa_impago": 0.2212,
+ "limpieza": {
+  "education_fuera_de_codigo": 345,
+  "marriage_fuera_de_codigo": 54
+ },
+ "particion": {
+  "entrenamiento": 18000,
+  "validacion": 6000,
+  "prueba": 6000
+ },
+ "lgbm_mejor": {
+  "auc_validacion": 0.7889,
+  "num_leaves": 31,
+  "learning_rate": 0.05,
+  "arboles": 115
+ },
+ "aporte_protegidas_auc": 0.0008,
+ "modelos": {
+  "Regla: atrasado este mes": {
+   "auc": 0.6776,
+   "marcados_pct": 0.2207,
+   "captura_impagos": 0.4974,
+   "precision": 0.4985
+  },
+  "Regresión logística": {
+   "auc": 0.7395,
+   "ks": 0.389,
+   "brier": 0.1429
+  },
+  "LightGBM": {
+   "auc": 0.7766,
+   "ks": 0.4246,
+   "brier": 0.1353
+  }
+ },
+ "cortes": {
+  "3": {
+   "corte": 0.24,
+   "marcados_pct": 0.292,
+   "captura_impagos": 0.6157,
+   "precision": 0.4663,
+   "costo_modelo": 2465,
+   "costo_regla": 2665,
+   "ahorro_vs_regla_pct": 0.075
+  },
+  "5": {
+   "corte": 0.16,
+   "marcados_pct": 0.4562,
+   "captura_impagos": 0.7476,
+   "precision": 0.3624,
+   "costo_modelo": 3420,
+   "costo_regla": 3999,
+   "ahorro_vs_regla_pct": 0.1448
+  },
+  "10": {
+   "corte": 0.11,
+   "marcados_pct": 0.6418,
+   "captura_impagos": 0.8794,
+   "precision": 0.303,
+   "costo_modelo": 4284,
+   "costo_regla": 7334,
+   "ahorro_vs_regla_pct": 0.4159
+  }
+ },
+ "sesgo": {
+  "sexo": [
+   {
+    "grupo": "Hombre",
+    "n": 2402,
+    "tasa_impago": 0.2336,
+    "marcados_pct": 0.47,
+    "captura_impagos": 0.7487,
+    "falsas_alarmas_pct": 0.3851,
+    "auc": 0.768
+   },
+   {
+    "grupo": "Mujer",
+    "n": 3598,
+    "tasa_impago": 0.2129,
+    "marcados_pct": 0.4469,
+    "captura_impagos": 0.7467,
+    "falsas_alarmas_pct": 0.3658,
+    "auc": 0.7824
+   }
+  ],
+  "edad_grupo": [
+   {
+    "grupo": "21-29",
+    "n": 1912,
+    "tasa_impago": 0.2233,
+    "marcados_pct": 0.4859,
+    "captura_impagos": 0.7752,
+    "falsas_alarmas_pct": 0.4027,
+    "auc": 0.7811
+   },
+   {
+    "grupo": "30-39",
+    "n": 2198,
+    "tasa_impago": 0.2061,
+    "marcados_pct": 0.4186,
+    "captura_impagos": 0.7263,
+    "falsas_alarmas_pct": 0.3387,
+    "auc": 0.7803
+   },
+   {
+    "grupo": "40-49",
+    "n": 1341,
+    "tasa_impago": 0.2327,
+    "marcados_pct": 0.4601,
+    "captura_impagos": 0.7468,
+    "falsas_alarmas_pct": 0.3732,
+    "auc": 0.7699
+   },
+   {
+    "grupo": "50+",
+    "n": 549,
+    "tasa_impago": 0.2459,
+    "marcados_pct": 0.4936,
+    "captura_impagos": 0.7333,
+    "falsas_alarmas_pct": 0.4155,
+    "auc": 0.7632
+   }
+  ]
+ },
+ "calibracion": [
+  {
+   "decil": 1,
+   "prob_media": 0.0363,
+   "impago_real": 0.0367
+  },
+  {
+   "decil": 2,
+   "prob_media": 0.0584,
+   "impago_real": 0.075
+  },
+  {
+   "decil": 3,
+   "prob_media": 0.0819,
+   "impago_real": 0.0867
+  },
+  {
+   "decil": 4,
+   "prob_media": 0.1079,
+   "impago_real": 0.13
+  },
+  {
+   "decil": 5,
+   "prob_media": 0.1328,
+   "impago_real": 0.1683
+  },
+  {
+   "decil": 6,
+   "prob_media": 0.1623,
+   "impago_real": 0.1483
+  },
+  {
+   "decil": 7,
+   "prob_media": 0.2058,
+   "impago_real": 0.195
+  },
+  {
+   "decil": 8,
+   "prob_media": 0.2781,
+   "impago_real": 0.265
+  },
+  {
+   "decil": 9,
+   "prob_media": 0.4292,
+   "impago_real": 0.405
+  },
+  {
+   "decil": 10,
+   "prob_media": 0.7129,
+   "impago_real": 0.7017
+  }
+ ],
+ "importancia_top8": [
+  {
+   "variable": "PAY_1",
+   "peso_pct": 0.2726
+  },
+  {
+   "variable": "MESES_CON_ATRASO",
+   "peso_pct": 0.1314
+  },
+  {
+   "variable": "ATRASO_MAX",
+   "peso_pct": 0.1049
+  },
+  {
+   "variable": "USO_LINEA",
+   "peso_pct": 0.0584
+  },
+  {
+   "variable": "PAY_AMT2",
+   "peso_pct": 0.0389
+  },
+  {
+   "variable": "BILL_AMT1",
+   "peso_pct": 0.0377
+  },
+  {
+   "variable": "LIMIT_BAL",
+   "peso_pct": 0.0364
+  },
+  {
+   "variable": "PAY_AMT3",
+   "peso_pct": 0.0361
+  }
+ ],
+ "cobranza": {
+  "clientes_prueba": 6000,
+  "impagos_prueba": 1327,
+  "capacidades": {
+   "5%": {
+    "clientes_a_contactar": 300,
+    "estrategias": {
+     "Más atrasados primero": {
+      "impagos_contactados_pct": 0.1469,
+      "monto_en_riesgo_cubierto_pct": 0.2415
+     },
+     "Mayor deuda primero": {
+      "impagos_contactados_pct": 0.0512,
+      "monto_en_riesgo_cubierto_pct": 0.3232
+     },
+     "Mayor probabilidad de impago": {
+      "impagos_contactados_pct": 0.1741,
+      "monto_en_riesgo_cubierto_pct": 0.2168
+     },
+     "Mayor pérdida esperada (prob. x deuda)": {
+      "impagos_contactados_pct": 0.1243,
+      "monto_en_riesgo_cubierto_pct": 0.4467
+     }
+    }
+   },
+   "10%": {
+    "clientes_a_contactar": 600,
+    "estrategias": {
+     "Más atrasados primero": {
+      "impagos_contactados_pct": 0.2984,
+      "monto_en_riesgo_cubierto_pct": 0.4469
+     },
+     "Mayor deuda primero": {
+      "impagos_contactados_pct": 0.0965,
+      "monto_en_riesgo_cubierto_pct": 0.4774
+     },
+     "Mayor probabilidad de impago": {
+      "impagos_contactados_pct": 0.3173,
+      "monto_en_riesgo_cubierto_pct": 0.4255
+     },
+     "Mayor pérdida esperada (prob. x deuda)": {
+      "impagos_contactados_pct": 0.22,
+      "monto_en_riesgo_cubierto_pct": 0.612
+     }
+    }
+   },
+   "20%": {
+    "clientes_a_contactar": 1200,
+    "estrategias": {
+     "Más atrasados primero": {
+      "impagos_contactados_pct": 0.4725,
+      "monto_en_riesgo_cubierto_pct": 0.591
+     },
+     "Mayor deuda primero": {
+      "impagos_contactados_pct": 0.1869,
+      "monto_en_riesgo_cubierto_pct": 0.6694
+     },
+     "Mayor probabilidad de impago": {
+      "impagos_contactados_pct": 0.5004,
+      "monto_en_riesgo_cubierto_pct": 0.5243
+     },
+     "Mayor pérdida esperada (prob. x deuda)": {
+      "impagos_contactados_pct": 0.3489,
+      "monto_en_riesgo_cubierto_pct": 0.7852
+     }
+    }
+   }
+  }
+ }
+}
